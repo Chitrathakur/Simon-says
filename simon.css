@@ -1,0 +1,100 @@
+/* Import horror font */
+@import url('https://fonts.googleapis.com/css2?family=Creepster&display=swap');
+
+body {
+    text-align: center;
+    background: radial-gradient(circle at center, #1a0000, #000000 80%);
+    color: #ff1a1a;
+    font-family: 'Creepster', cursive;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* Blood dripping animation effect */
+body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: url('https://i.imgur.com/8Qf4KQG.png');
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+/* Heading style */
+h1 {
+    font-size: 3.5rem;
+    text-shadow: 0 0 20px red, 0 0 40px darkred;
+    letter-spacing: 4px;
+}
+
+h2 {
+    font-size: 1.7rem;
+    color: #ff4d4d;
+    text-shadow: 0 0 10px red;
+}
+
+/* Container */
+.btn-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+/* Button base style */
+.btn {
+    height: 170px;
+    width: 170px;
+    border-radius: 25%;
+    border: 4px solid #330000;
+    margin: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 0 20px black;
+}
+
+/* Individual colors (dark horror tones) */
+.yellow {
+    background: #b2a000;
+}
+.red {
+    background: #a90000;
+}
+.green {
+    background: #019101;
+}
+.purple {
+    background: #7a0095;
+}
+
+/* Hover effect */
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px red;
+}
+
+/* Game flash (scary white flash) */
+.flash {
+    background-color: white !important;
+    box-shadow: 0 0 50px white;
+}
+
+/* User flash */
+.userflash {
+    background-color: crimson !important;
+    box-shadow: 0 0 40px red;
+}
+
+/* Game Over Shake */
+@keyframes shake {
+    0% { transform: translate(2px, 2px) rotate(0deg); }
+    25% { transform: translate(-2px, -3px) rotate(-1deg); }
+    50% { transform: translate(3px, 2px) rotate(1deg); }
+    75% { transform: translate(-1px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+.game-over {
+    animation: shake 0.3s infinite;
+}
